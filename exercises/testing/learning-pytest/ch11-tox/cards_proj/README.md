@@ -3,6 +3,32 @@ cards
 
 Project task tracking / todo list
 
+Python 3.14 environment
+-----------------------
+
+From this directory, build and test this chapter's own Cards snapshot.
+
+```sh
+uv lock --python 3.14
+uv audit --locked
+uv sync --locked --extra test --no-editable --python 3.14
+export CARDS_DB_DIR="$(mktemp -d)"
+uv run --locked --extra test --no-editable cards version
+uv run --locked --extra test --no-editable pytest
+uv build --wheel --python 3.14
+uv run --locked --extra test --no-editable tox -e py314
+```
+
+The original TinyDB, Typer, and Rich pins are part of the chapter snapshot.
+Typer 0.3.2 brings in Click 7.1. Use a separate environment for each Cards snapshot.
+
+The wheel metadata and the older coverage configurations, Python 3.7–3.10 tox
+matrix, and CI example preserve the book's compatibility lessons. Those older
+environments are historical. The broad pre-migration uv resolutions included
+vulnerable older versions of filelock, Pygments, pytest, virtualenv, and zipp.
+The separately audited 3.14 uv environment uses the current compatible releases
+of those tools.
+
 Usage
 -----
 

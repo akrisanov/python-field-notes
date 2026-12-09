@@ -25,7 +25,14 @@ Home = "https://pytest.org"
 skip_slow = "pytest_skip_slow"
 
 [project.optional-dependencies]
-test = ["tox"] # <- tells Flit to install tox when we install our project in editable mode
+test = [
+    "pytest>=9.0.3; python_version >= '3.10'",
+    "tox",
+]
 
 [tool.flit.module]
 name = "pytest_skip_slow" # <- the actual name of the module
+
+[tool.uv]
+# The old pytest factors are reproduced separately by tox.
+environments = ["python_version == '3.14'"]

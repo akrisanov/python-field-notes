@@ -37,13 +37,12 @@ uv run --locked --group data --group databases jupyter lab
 | `web` | Django for the framework notes. |
 | `graphics` | Zelle's `graphics.py` and the Python 3.14-compatible `pygame-ce` provider of `import pygame`. |
 
-Use the root groups in place of historical installation commands in the notes. For example, select `examples` for `import attr`, `databases` for the SQL magic, and `profiling` for `%lprun`. Service-backed lessons still need their own service setup. The legacy Redis lessons use the older `aioredis.create_redis` API and need a separate historical environment.
+Use the root groups in place of historical installation commands in the notes. For example, select `examples` for `import attr`, `databases` for the SQL magic, and `profiling` for `%lprun`.
 
-The two Cards snapshots and the installable pytest plugin under `exercises/testing/learning-pytest/` have independent packaging. Run them in their own environments. Chapter 12 retains its local `requirements.txt` as part of the tox example. To use the root environment for that chapter, run this from the repository root.
-
-```shell
-uv run --locked --group pytest-book pytest exercises/testing/learning-pytest/ch12-scripts/requirements/tests
-```
+See the run instructions for [Python Workout](exercises/books/python-workout/README.md),
+[Coursera](exercises/coursera/README.md), [asyncio and networking](examples/async-and-io/learning-asyncio/README.md),
+and [the pytest book](exercises/testing/learning-pytest/README.md). The pytest book lists the three
+installable projects and their separate Python 3.14 environments.
 
 ## Repository Structure
 

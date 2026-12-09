@@ -1,5 +1,23 @@
 # Using Asyncio in Python
 
+## Running the examples
+
+Use the root Python 3.14 uv project. From this directory, the standard-library
+hello-world example runs with `uv run --locked python asyncio/03-01-hello-world.py`.
+Use `uv run --locked --group async python aiohttp/hello_world.py` to start the
+HTTP demo on port 8080. For a server that reads a sibling HTML file, use its
+directory as the working directory.
+
+Examples involving PostgreSQL, ZeroMQ peers, or the Splash scraper need the
+services named in the scripts. Use a disposable PostgreSQL instance for examples
+that create or drop databases.
+
+The original implicit event-loop examples, Redis iterator and generator
+(`aioredis.create_redis`), Janus demo (`Queue(loop=...)`), and Sanic cache
+invalidation server (`Sanic()` without a name) are historical. The corresponding
+APIs are unavailable with Python 3.14 or the locked libraries. These examples
+remain in the book sequence. Their original dependency stacks are unsupported.
+
 ## Book Notes
 
 Large-scale concurrency is one big reason to learn and use Asyncio, but the other big attraction

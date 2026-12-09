@@ -5,31 +5,43 @@ Include the slow tests with `--slow`.
 
 ## Building the package
 
+From this directory, build the wheel through the Flit backend. The book's
+`flit build` command demonstrates the same packaging step.
+
 ```shell
-flit build
+uv build --wheel --python 3.14
 ```
 
 ## Installing the package
 
+Use a standalone Python 3.14 environment for the plugin. Installing it adds
+its `pytest11` entry point to that environment's pytest runs.
+
 ```shell
-pip install dist/pytest_skip_slow-0.0.1-py3-none-any.whl
+uv lock --python 3.14
+uv audit --locked
+uv sync --locked --extra test --no-editable --python 3.14
 ```
+
+To practice installing the wheel directly, use a fresh Python 3.14 virtual
+environment with `uv pip install 'pytest>=9.0.3' dist/pytest_skip_slow-0.0.1-py3-none-any.whl`.
 
 ## Running tests
 
-Run the packaged plugin's test suite with Python 3.14 using `tox -e py314`.
+Run the packaged plugin's test suite or explore the default and opt-in behavior.
+
+```shell
+uv run --locked --extra test --no-editable tox -e py314
+uv run --locked --extra test --no-editable pytest examples/test_slow.py
+uv run --locked --extra test --no-editable pytest --slow examples/test_slow.py
+```
+
 The original pytest 6.2.5 and 7.0.0 compatibility factors are retained for
-the chapter. Both versions are affected by
+the chapter, and the wheel retains its original pytest requirement to support
+those demonstrations. Both exact versions are affected by
 [CVE-2025-71176](https://osv.dev/vulnerability/GHSA-6w46-j5rx-g56g).
-The default tox environment uses a patched pytest release.
-
-```shell
-pytest examples/test_slow.py
-```
-
-```shell
-pytest --slow examples/test_slow.py
-```
+Treat those factors as historical. The `test` extra and default tox lane select
+pytest 9.0.3 or later on Python 3.14.
 
 ## Publishing the plugin
 
