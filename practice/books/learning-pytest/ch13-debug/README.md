@@ -8,7 +8,7 @@ tox -e py310 -- --pdb --no-cov
 ```
 
 To try the same argument forwarding with Python 3.14, set up the
-[chapter 11 Cards environment](../ch11-tox/cards_proj/README.md), then run the
+[chapter 11 Cards environment](../../../../projects/cards-ch11/README.md), then run the
 following from that project directory.
 
 ```shell

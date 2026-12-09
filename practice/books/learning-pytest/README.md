@@ -7,12 +7,12 @@ collection and configuration examples.
 
 | Lesson | Environment |
 | --- | --- |
-| [Cards for the early chapters](cards_proj/README.md) | Separate Python 3.14 uv environment. The Flit package installs the `cards` command used by the chapter tests. |
-| [Chapter 11 Cards](ch11-tox/cards_proj/README.md) | Separate Python 3.14 uv environment or the chapter's isolated tox build. This is a second snapshot of the same distribution name. |
+| [Cards for the early chapters](../../../projects/cards/README.md) | Separate Python 3.14 uv environment. The Flit package installs the `cards` command used by the chapter tests. |
+| [Chapter 11 Cards](ch11-tox/README.md) | Separate Python 3.14 uv environment or the chapter's isolated tox build. This is a second snapshot of the same distribution name. |
 | Chapter 8 configuration alternatives | Reference examples showing equivalent config formats. The alternate `pyproject.toml` contains pytest settings only. |
 | Chapter 12 scripts | Root environment for direct testing. Two local tox configurations reproduce the plain script and requirements-file variants. |
 | [Chapter 13 debugging](ch13-debug/README.md) | Historical config excerpt. Run the debugger exercise against the chapter 11 Cards project. |
-| [Chapter 15 pytest-skip-slow](ch15-writing-plugin/pytest_skip_slow/README.md) | Separate Python 3.14 uv environment or the plugin's isolated tox build. Installation enables the `pytest11` entry point. |
+| [Chapter 15 pytest-skip-slow](ch15-writing-plugin/README.md) | Separate Python 3.14 uv environment or the plugin's isolated tox build. Installation enables the `pytest11` entry point. |
 
 ### Chapter 12 scripts
 
@@ -39,6 +39,6 @@ Tox builds its own environments, so their installed versions can differ from the
 uv resolution.
 
 The older Cards compatibility environments and the plugin's pytest 6.2.5/7.0.0
-factors are historical. See the [Cards compatibility notes](ch11-tox/cards_proj/README.md)
-and [plugin advisory](ch15-writing-plugin/pytest_skip_slow/README.md) before
+factors are historical. See the [Cards compatibility notes](../../../projects/cards-ch11/README.md)
+and [plugin advisory](../../../projects/pytest-skip-slow/README.md) before
 reproducing those environments.

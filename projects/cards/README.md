@@ -15,7 +15,9 @@ uv audit --locked
 uv sync --locked --extra test --no-editable --python 3.14
 export CARDS_DB_DIR="$(mktemp -d)"
 uv run --locked --extra test --no-editable cards version
-uv run --locked --extra test --no-editable pytest ../ch02-basics/test_card.py ../ch04-built-in-fixtures/test_version.py
+uv run --locked --extra test --no-editable pytest \
+  ../../practice/books/learning-pytest/ch02-basics/test_card.py \
+  ../../practice/books/learning-pytest/ch04-built-in-fixtures/test_version.py
 uv build --wheel --python 3.14
 ```
 

@@ -39,39 +39,26 @@ uv run --locked --group data --group databases jupyter lab
 
 Use the root groups in place of historical installation commands in the notes. For example, select `examples` for `import attr`, `databases` for the SQL magic, and `profiling` for `%lprun`.
 
-See the run instructions for [Python Workout](exercises/books/python-workout/README.md),
-[Coursera](exercises/coursera/README.md), [asyncio and networking](examples/async-and-io/learning-asyncio/README.md),
-and [the pytest book](exercises/testing/learning-pytest/README.md). The pytest book lists the three
+See the run instructions for [Python Workout](practice/books/python-workout/README.md),
+[Coursera](practice/coursera/README.md), [asyncio and networking](topics/concurrency/learning-asyncio/README.md),
+and [the pytest book](practice/books/learning-pytest/README.md). The pytest book lists the three
 installable projects and their separate Python 3.14 environments.
 
 ## Repository Structure
 
-- `docs/`: repository navigation and learning-path docs
-- `notes/tutorial/`: core Python notes from basics to advanced topics (functions, classes, generators, regex, testing, performance, serialization, concurrency)
-- `notes/packages/`: package-focused examples (`numpy`, `matplotlib`, `sqlalchemy`, `logging`, `itertools`, and more)
-- `notes/tips_and_tricks/`: concise practical examples and experiments
-- `notes/frameworks/`: framework-related notes (for example, Django notebook)
-- `exercises/coursera/`: solutions and materials from Coursera Python courses
-- `exercises/books/python-workout/`: chapter-based Python Workout exercises
-- `exercises/testing/learning-pytest/`: chapter-based pytest learning project
-- `examples/async-and-io/learning-asyncio/`: async programming and networking examples
-- `examples/databases/learning-sqlalchemy/`: SQLAlchemy querying and ORM examples
-- `examples/assets/`: supporting scripts, fixtures, and tests for smaller exercises
-- `examples/packagesample/`: a minimal Python package layout example
-- `tooling/`: development environment notes (virtual environments, VS Code, docs)
+- [topics/](topics/) holds reference notes, notebooks, and examples by subject.
+- [practice/](practice/) holds books and courses in their original chapter and assignment order.
+- [projects/](projects/) holds the two installable Cards snapshots and the pytest plugin.
+- [tooling/](tooling/README.md) holds development environment, VS Code, and documentation notes.
+- [docs/](docs/index.md) provides the topic index and ordered learning path.
 
 ## Using the Repository
 
 ### Learning path suggestion
 
-1. Start with `notes/tutorial/00_intro.ipynb` and follow files in order.
-2. Explore `notes/packages/` when you need targeted package examples.
-3. Use `notes/tips_and_tricks/` for quick practical patterns.
-4. Check `exercises/coursera/` for assignment-style practice.
-5. Practice book-style tasks in `exercises/books/python-workout/`.
-6. Practice testing-focused tasks in `exercises/testing/learning-pytest/`.
-7. Explore async examples in `examples/async-and-io/learning-asyncio/`.
-8. Explore SQLAlchemy examples in `examples/databases/learning-sqlalchemy/`.
+Follow the [learning path](docs/learning-path.md) for the numbered tutorial.
+Run notebook cells from the notebook's own directory so sibling scripts and
+fixtures resolve correctly.
 
 ### Working in VS Code REPL
 
