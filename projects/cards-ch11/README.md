@@ -1,22 +1,35 @@
-cards
-=====
+# Cards for the tox chapter
 
-Project task tracking / todo list
+The [chapter 11 snapshot](../../practice/books/learning-pytest/ch11-tox/README.md)
+adds an API and CLI test suite, tox configurations, and a CI example.
 
 Python 3.14 environment
 -----------------------
 
-From this directory, build and test this chapter's own Cards snapshot.
+From `projects/cards-ch11/`, resolve and audit the standalone lock, then install
+this snapshot and its test tools.
 
 ```sh
 uv lock --python 3.14
 uv audit --locked
 uv sync --locked --extra test --no-editable --python 3.14
+```
+
+Run the installed CLI and tests in the uv environment. The tox command builds
+and installs the package again in an isolated Python 3.14 environment.
+
+```sh
 export CARDS_DB_DIR="$(mktemp -d)"
 uv run --locked --extra test --no-editable cards version
 uv run --locked --extra test --no-editable pytest
 uv build --wheel --python 3.14
 uv run --locked --extra test --no-editable tox -e py314
+```
+
+Run the chapter's argument-forwarding example from the same directory.
+
+```sh
+uv run --locked --extra test --no-editable tox -c tox_posargs.ini.ini -e py314 -- -k test_version --no-cov
 ```
 
 The original TinyDB, Typer, and Rich pins are part of the chapter snapshot.
@@ -32,7 +45,8 @@ of those tools.
 Usage
 -----
 
-Here's a demo of how it works:
+The transcript below shows the original CLI session. Use the same `uv run`
+prefix as above for its commands.
 
     $ cards add a todo
 

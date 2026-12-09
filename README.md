@@ -1,99 +1,82 @@
 # Python Field Notes
 
-Personal learning notes, examples, and exercises for Python.
+A personal Python knowledge base for continuous learning, practical experimentation,
+and refreshing advanced engineering skills.
 
-This repository combines:
+## Quick start
 
-- notebook-based study materials
-- practical code snippets for standard library and third-party packages
-- selected assignments from the Coursera course "Diving in Python"
-- small experiments and utilities
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/getting-started/installation/).
+If you need the interpreter, run `uv python install 3.14`. Run the following
+commands from the repository root.
 
-## Quick Start
-
-Use Python 3.14 and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked development and notebook groups and launch JupyterLab.
-
-```shell
+```sh
 uv sync --locked
 uv run --locked jupyter lab
 ```
 
-Select additional groups for the lesson you want to run. For example, the plotting and SQL notebooks can share one JupyterLab session.
+Open a notebook in JupyterLab. Run it from its own directory so sibling scripts
+and fixtures resolve. To start JupyterLab with the plotting and SQL groups, run
+`uv run --locked --group data --group databases jupyter lab`.
 
-```shell
-uv run --locked --group data --group databases jupyter lab
-```
+The default groups are `dev` and `notebooks`. Use `uv sync --locked --group data`
+to install one additional group or `uv sync --locked --all-groups` to install all
+root groups. For individual commands, add `--group` to `uv run` as needed. See
+the [group guide](docs/index.md#dependency-groups) for the available groups.
 
-| Group | Lessons and tools |
+## Topics
+
+| Topic | Start here |
 | --- | --- |
-| `dev` | pytest, Hypothesis, Ruff, Black, and ty. Also covers Python Workout tooling. |
-| `notebooks` | JupyterLab, IPython, kernel, and notebook tooling. |
-| `examples` | attrs, dates, functional helpers, and the HTTP weather example. |
-| `data` | NumPy, pandas, Matplotlib, and pyjanitor. |
-| `async` | Async HTTP, HTML parsing, queues, ZeroMQ, and PostgreSQL examples. |
-| `databases` | SQLAlchemy, the PostgreSQL driver, and JupySQL for `%load_ext sql`. |
-| `pytest-book` | pytest plugins, CLI helpers, tox, and Flit for the testing chapters. |
-| `profiling` | `line_profiler` for the performance notebook. |
-| `web` | Django for the framework notes. |
-| `graphics` | Zelle's `graphics.py` and the Python 3.14-compatible `pygame-ce` provider of `import pygame`. |
+| [Language](topics/language/README.md) | Functions, classes, collections, and iteration |
+| [Text and I/O](topics/text-and-io/README.md) | Bytes, Unicode, file handling, and serialization |
+| [Modules and packages](topics/modules-and-packages/README.md) | Imports, package layout, and entry points |
+| [Testing](topics/testing/README.md) | Doctest, unittest, pytest, mocking, and property tests |
+| [Debugging and performance](topics/debugging-and-performance/README.md) | Logging, pdb, profiling, ASTs, and bytecode |
+| [Concurrency and networking](topics/concurrency/README.md) | Threads, processes, futures, asyncio, and sockets |
+| [Databases](topics/databases/README.md) | SQLite, SQL, SQLAlchemy, and PostgreSQL examples |
+| Data analysis | [NumPy](topics/data-analysis/numpy.ipynb), [Matplotlib](topics/data-analysis/matplotlib.ipynb), and [pandas with pyjanitor](topics/language/method_chaining/pandas_pyjanitor.py) |
+| Web | [Django notes](topics/web/django.ipynb) on raw SQL, model methods, and signals |
 
-Use the root groups in place of historical installation commands in the notes. For example, select `examples` for `import attr`, `databases` for the SQL magic, and `profiling` for `%lprun`.
+Choose a route in the [learning path](docs/learning-path.md) or browse the
+[documentation index](docs/index.md).
 
-See the run instructions for [Python Workout](practice/books/python-workout/README.md),
-[Coursera](practice/coursera/README.md), [asyncio and networking](topics/concurrency/learning-asyncio/README.md),
-and [the pytest book](practice/books/learning-pytest/README.md). The pytest book lists the three
-installable projects and their separate Python 3.14 environments.
+## Practice and projects
 
-## Repository Structure
+Work through [Python Workout](practice/books/python-workout/README.md),
+[Learning pytest](practice/books/learning-pytest/README.md), or
+[Coursera](practice/coursera/README.md) in the original chapter or assignment order.
+The installable [Cards](projects/cards/README.md),
+[Cards for the tox chapter](projects/cards-ch11/README.md), and
+[pytest-skip-slow](projects/pytest-skip-slow/README.md) projects each use their
+own environment. Follow their READMEs to build and test them.
 
-- [topics/](topics/) holds reference notes, notebooks, and examples by subject.
-- [practice/](practice/) holds books and courses in their original chapter and assignment order.
-- [projects/](projects/) holds the two installable Cards snapshots and the pytest plugin.
-- [tooling/](tooling/README.md) holds development environment, VS Code, and documentation notes.
-- [docs/](docs/index.md) provides the topic index and ordered learning path.
+Run individual scripts and selected tests from the repository root.
 
-## Using the Repository
-
-### Learning path suggestion
-
-Follow the [learning path](docs/learning-path.md) for the numbered tutorial.
-Run notebook cells from the notebook's own directory so sibling scripts and
-fixtures resolve correctly.
-
-### Working in VS Code REPL
-
-Open the command palette and run:
-
-- `Python: Start REPL`
-
-Then inspect built-in docs, for example:
-
-```pycon
->>> help(str)
->>> help(str.upper)
+```sh
+uv run --locked python topics/modules-and-packages/useful_exec.py
+uv run --locked pytest practice/books/learning-pytest/ch01-basics/test_one.py
 ```
 
-If you use uv, you can also start IPython with:
+Run examples that open sibling files from their own directories. Some historical
+lessons preserve older APIs, service assumptions, or deliberate test failures.
+Use the lesson notes to choose what to run. In particular, Coursera's
+`test_server.py` starts a socket server, so give pytest an explicit path.
 
-```shell
-uv run ipython
+## Dependency maintenance
+
+From the repository root, refresh resolved versions within the manifest
+constraints, review the lockfile diff, then sync and audit.
+
+```sh
+uv lock --upgrade
+git diff -- uv.lock
+uv sync --locked --all-groups
+uv audit --locked
 ```
 
-## References
-
-### The history of Python
-
-- [Guido van Rossum: The Early Years of Python](https://youtu.be/xLVxoz-mQFs)
-- [Guido van Rossum: The Modern Era of Python](https://youtu.be/rTTFh7HOlC0)
-- [Guido van Rossum: BDFL Python 3 retrospective](https://youtu.be/Oiw23yfqQy8)
-
-### Selected PEPs
-
-- [PEP 257 -- Docstring Conventions](https://www.python.org/dev/peps/pep-0257/)
-- [PEP 440 -- Version Identification and Dependency Specification](https://www.python.org/dev/peps/pep-0440/)
+Use `uv lock --check` to check lockfile consistency. Run the audit separately
+inside each standalone project after generating its local lock.
 
 ## License
 
-Copyright (C) 2019-2026 Andrey Krisanov.
-
-Licensed under the MIT License. See `LICENSE` for details.
+Copyright (C) 2019-2026 Andrey Krisanov. See the [MIT license](LICENSE).

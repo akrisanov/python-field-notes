@@ -1,7 +1,9 @@
-# pytest_skip_slow
+# pytest-skip-slow
 
 A pytest plugin to skip `@pytest.mark.slow` tests by default.
 Include the slow tests with `--slow`.
+This is the installable example from the
+[plugin-writing chapter](../../practice/books/learning-pytest/ch15-writing-plugin/README.md).
 
 ## Building the package
 
@@ -14,8 +16,9 @@ uv build --wheel --python 3.14
 
 ## Installing the package
 
-Use a standalone Python 3.14 environment for the plugin. Installing it adds
-its `pytest11` entry point to that environment's pytest runs.
+From `projects/pytest-skip-slow/`, resolve and audit the local lock before
+installing the plugin. Installation registers its `pytest11` entry point in
+this project's environment.
 
 ```shell
 uv lock --python 3.14
@@ -23,14 +26,25 @@ uv audit --locked
 uv sync --locked --extra test --no-editable --python 3.14
 ```
 
-To practice installing the wheel directly, use a fresh Python 3.14 virtual
-environment with `uv pip install 'pytest>=9.0.3' dist/pytest_skip_slow-0.0.1-py3-none-any.whl`.
+To practice installing the wheel directly, use a temporary virtual environment.
+These commands assume a POSIX shell and a wheel built in the first step.
+
+```sh
+wheel_env="$(mktemp -d)"
+uv venv --python 3.14 "$wheel_env"
+uv pip install --python "$wheel_env/bin/python" 'pytest>=9.0.3' \
+  dist/pytest_skip_slow-0.0.1-py3-none-any.whl
+"$wheel_env/bin/pytest" -q --slow examples/test_slow.py
+```
 
 ## Running tests
 
-Run the packaged plugin's test suite or explore the default and opt-in behavior.
+Run the packaged plugin's tests in the uv environment or in tox. The two
+example runs show one skipped test by default and two passing tests with
+`--slow`.
 
 ```shell
+uv run --locked --extra test --no-editable pytest tests
 uv run --locked --extra test --no-editable tox -e py314
 uv run --locked --extra test --no-editable pytest examples/test_slow.py
 uv run --locked --extra test --no-editable pytest --slow examples/test_slow.py
