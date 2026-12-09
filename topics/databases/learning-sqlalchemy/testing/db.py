@@ -1,14 +1,15 @@
 from datetime import datetime
+
 from sqlalchemy import (
-    MetaData,
-    Table,
+    Boolean,
     Column,
-    Integer,
-    Numeric,
-    String,
     DateTime,
     ForeignKey,
-    Boolean,
+    Integer,
+    MetaData,
+    Numeric,
+    String,
+    Table,
     create_engine,
 )
 from sqlalchemy.sql import insert

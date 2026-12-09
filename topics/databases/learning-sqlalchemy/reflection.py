@@ -14,7 +14,9 @@ def main():
             print(album.foreign_keys)
 
             # A foreign key can also be declared with ForeignKeyConstraint:
-            # album.append_constraint(ForeignKeyConstraint(["ArtistId"], ["Artist.ArtistId"]))
+            # album.append_constraint(
+            #     ForeignKeyConstraint(["ArtistId"], ["Artist.ArtistId"])
+            # )
             # Reflect the rest of the database to query another table.
             metadata.reflect(bind=connection)
             playlist = metadata.tables["Playlist"]

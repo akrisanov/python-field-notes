@@ -1,6 +1,6 @@
+from decimal import Decimal
 import unittest
 from unittest import mock
-from decimal import Decimal
 
 from . import app
 

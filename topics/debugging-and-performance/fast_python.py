@@ -10,8 +10,8 @@ class Matrix(list):
     @classmethod
     def random(cls, shape):
         M, (n_rows, n_cols) = cls(), shape
-        for i in range(n_rows):
-            M.append([random.randint(-255, 255) for j in range(n_cols)])
+        for _ in range(n_rows):
+            M.append([random.randint(-255, 255) for _ in range(n_cols)])
         return M
 
     @property

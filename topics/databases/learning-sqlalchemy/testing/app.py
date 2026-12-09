@@ -1,4 +1,5 @@
 from sqlalchemy.sql import select
+
 from .db import dal
 
 

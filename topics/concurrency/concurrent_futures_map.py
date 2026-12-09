@@ -1,5 +1,6 @@
 from concurrent.futures import ThreadPoolExecutor
 
+
 def count(_):
     return 1
 

@@ -1,5 +1,5 @@
-import unittest
 from decimal import Decimal
+import unittest
 
 from .app import get_orders_by_customer
 from .db import dal, prep_db

@@ -27,12 +27,10 @@ async def main():
 def data_source(queue: janus.Queue[int | None]) -> None:
     """The blocking code running in a thread.
 
-    If you can, it's better to aim for having short executor jobs, and in these cases,
-    a queue (for communication) won't be necessary. This isn't always possible, though, and
-    in such situations, the Janus queue can be the most convenient solution to buffer and
-    distribute data between threads and coroutines.
+    Short executor jobs can return their result directly. Janus can buffer
+    multiple values when a producer thread needs to communicate with a coroutine.
     """
-    for i in range(10):
+    for _ in range(10):
         r = random.randint(0, 4)
         time.sleep(r)
         queue.sync_q.put(r)  # place data into the Janus queue

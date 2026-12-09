@@ -1,5 +1,5 @@
-import time
 from concurrent.futures import Future, ThreadPoolExecutor
+import time
 
 
 def get_transaction() -> dict[str, int]:
