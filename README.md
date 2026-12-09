@@ -11,30 +11,38 @@ This repository combines:
 
 ## Quick Start
 
-### 1. Install with uv
+Use Python 3.14 and [uv](https://docs.astral.sh/uv/). From the repository root, install the locked development and notebook groups and launch JupyterLab.
 
 ```shell
-uv sync
+uv sync --locked
+uv run --locked jupyter lab
 ```
 
-This creates and manages a project environment from `pyproject.toml`.
-
-Run tools with `uv run`:
+Select additional groups for the lesson you want to run. For example, the plotting and SQL notebooks can share one JupyterLab session.
 
 ```shell
-uv run jupyter lab
-# or
-uv run jupyter notebook
+uv run --locked --group data --group databases jupyter lab
 ```
 
-### 2. Launch Jupyter
+| Group | Lessons and tools |
+| --- | --- |
+| `dev` | pytest, Hypothesis, Ruff, Black, and ty. Also covers Python Workout tooling. |
+| `notebooks` | JupyterLab, IPython, kernel, and notebook tooling. |
+| `examples` | attrs, dates, functional helpers, and the HTTP weather example. |
+| `data` | NumPy, pandas, Matplotlib, and pyjanitor. |
+| `async` | Async HTTP, HTML parsing, queues, ZeroMQ, and PostgreSQL examples. |
+| `databases` | SQLAlchemy, the PostgreSQL driver, and JupySQL for `%load_ext sql`. |
+| `pytest-book` | pytest plugins, CLI helpers, tox, and Flit for the testing chapters. |
+| `profiling` | `line_profiler` for the performance notebook. |
+| `web` | Django for the framework notes. |
+| `graphics` | Zelle's `graphics.py` and the Python 3.14-compatible `pygame-ce` provider of `import pygame`. |
 
-You can use either Jupyter Notebook or JupyterLab:
+Use the root groups in place of historical installation commands in the notes. For example, select `examples` for `import attr`, `databases` for the SQL magic, and `profiling` for `%lprun`. Service-backed lessons still need their own service setup. The legacy Redis lessons use the older `aioredis.create_redis` API and need a separate historical environment.
+
+The two Cards snapshots and the installable pytest plugin under `exercises/testing/learning-pytest/` have independent packaging. Run them in their own environments. Chapter 12 retains its local `requirements.txt` as part of the tox example. To use the root environment for that chapter, run this from the repository root.
 
 ```shell
-uv run jupyter notebook
-# or
-uv run jupyter lab
+uv run --locked --group pytest-book pytest exercises/testing/learning-pytest/ch12-scripts/requirements/tests
 ```
 
 ## Repository Structure

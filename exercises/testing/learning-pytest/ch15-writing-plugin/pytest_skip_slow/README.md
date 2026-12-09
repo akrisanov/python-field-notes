@@ -17,6 +17,12 @@ pip install dist/pytest_skip_slow-0.0.1-py3-none-any.whl
 
 ## Running tests
 
+Run the packaged plugin's test suite with Python 3.14 using `tox -e py314`.
+The original pytest 6.2.5 and 7.0.0 compatibility factors are retained for
+the chapter. Both versions are affected by
+[CVE-2025-71176](https://osv.dev/vulnerability/GHSA-6w46-j5rx-g56g).
+The default tox environment uses a patched pytest release.
+
 ```shell
 pytest examples/test_slow.py
 ```

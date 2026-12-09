@@ -1,9 +1,0 @@
-click>=8.0
-black>=26.10.1
-pytest
-pytest-repeat
-pytest-xdist
-pytest-randomly
-Faker
-tox
-flit
