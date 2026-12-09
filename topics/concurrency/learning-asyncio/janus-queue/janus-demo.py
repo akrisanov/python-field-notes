@@ -6,18 +6,25 @@ import janus
 
 
 async def main():
-    loop = asyncio.get_running_loop()
-
-    queue = janus.Queue(loop=loop)
-    future = loop.run_in_executor(None, data_source, queue)
-
-    while (data := await queue.async_q.get()) is not None:
-        print(f"Got {data} off queue")
+    queue: janus.Queue[int | None] = janus.Queue()
+    try:
+        async with asyncio.TaskGroup() as group:
+            group.create_task(asyncio.to_thread(data_source, queue))
+            while True:
+                data = await queue.async_q.get()
+                try:
+                    if data is None:
+                        break
+                    print(f"Got {data} off queue")
+                finally:
+                    queue.async_q.task_done()
+    finally:
+        await queue.aclose()
 
     print("Done.")
 
 
-def data_source(queue):
+def data_source(queue: janus.Queue[int | None]) -> None:
     """The blocking code running in a thread.
 
     If you can, it's better to aim for having short executor jobs, and in these cases,
@@ -29,7 +36,8 @@ def data_source(queue):
         r = random.randint(0, 4)
         time.sleep(r)
         queue.sync_q.put(r)  # place data into the Janus queue
-    queue.sync_q.put(None)  # tell the main cotoutine exit the print loop
+    queue.sync_q.put(None)  # tell the async consumer to stop
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

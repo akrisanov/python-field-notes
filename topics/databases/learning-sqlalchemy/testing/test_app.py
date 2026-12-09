@@ -9,6 +9,8 @@ class TestApp(unittest.TestCase):
     @classmethod
     def setUpClass(cls):
         dal.db_init("sqlite:///:memory:")
+        cls.addClassCleanup(dal.engine.dispose)
+        cls.addClassCleanup(dal.connection.close)
         prep_db()
 
     def test_orders_by_customer_blank(self):

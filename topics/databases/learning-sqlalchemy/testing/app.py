@@ -16,7 +16,7 @@ def get_orders_by_customer(cust_name, shipped=None, details=False):
         )
         joins = joins.join(dal.line_items).join(dal.cookies)
 
-    cust_orders = select(columns)
+    cust_orders = select(*columns)
     cust_orders = cust_orders.select_from(joins).where(
         dal.users.c.username == cust_name
     )

@@ -1,33 +1,30 @@
 import asyncio
 
 
-async def count(number):
+async def count(number: int, delay: float) -> int | None:
+    await asyncio.sleep(delay)
     return number if number > 50 else None
 
 
 async def main():
-    tasks = [asyncio.create_task(count(number)) for number in range(100)]
+    inputs = [(50, 0.1), (51, 0.05), (52, 0)]
 
-    for index, find_number in enumerate(tasks, start=1):
-        if result := await find_number:
-            print(f"Found at the {index} place:")
-            break
-    else:
-        result = "Not found"
+    async with asyncio.TaskGroup() as group:
+        tasks = [group.create_task(count(number, delay)) for number, delay in inputs]
+        for index, task in enumerate(tasks, start=1):
+            result = await task
+            if result is not None:
+                print(f"First match in input order: {result} at position {index}")
+                break
+        else:
+            print("No match")
+    # Even after the break, the group waits for every task it started.
 
-    print(result)
-
-    # another option is to use asyncio.as_completed ------------------------------------------------
-
-    tasks = [count(number) for number in range(100)]
-
-    # automatically wraps the count function in a task
-    for find_number in asyncio.as_completed(tasks):
-        try:
-            result = await find_number
-        except (asyncio.CancelledError, Exception) as exc:
-            breakpoint()
-        print("Trying as_completed here:", result)
+    async with asyncio.TaskGroup() as group:
+        tasks = [group.create_task(count(number, delay)) for number, delay in inputs]
+        async for task in asyncio.as_completed(tasks):
+            print("Completion order:", task.result())
 
 
-asyncio.run(main())
+if __name__ == "__main__":
+    asyncio.run(main())

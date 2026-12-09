@@ -2,15 +2,10 @@ import unittest
 from unittest import mock
 from decimal import Decimal
 
-from . import app, db
+from . import app
 
 
 class TestApp(unittest.TestCase):
-    @classmethod
-    def setUpClass(cls):
-        db.dal.db_init("sqlite:///:memory:")
-        db.prep_db()
-
     cookie_orders = [("wlk001", "cookiemon", "111-111-1111")]
     cookie_details = [
         (
@@ -31,21 +26,22 @@ class TestApp(unittest.TestCase):
         ),
     ]
 
-    @mock.patch("app.select")
-    @mock.patch("app.dal.connection")
+    @mock.patch.object(app, "select")
+    @mock.patch.object(app.dal, "connection")
     def test_orders_by_customer_blank(self, mock_conn, mock_select):
-        mock_select.return_value.select_from.return_value.where.return_value = None
+        query = mock_select.return_value.select_from.return_value.where.return_value
         mock_conn.execute.return_value.fetchall.return_value = []
         results = app.get_orders_by_customer("")
+        mock_conn.execute.assert_called_once_with(query)
         self.assertEqual(results, [])
 
-    @mock.patch("app.dal.connection")
+    @mock.patch.object(app.dal, "connection")
     def test_orders_by_customer_blank_shipped(self, mock_conn):
         mock_conn.execute.return_value.fetchall.return_value = []
         results = app.get_orders_by_customer("", True)
         self.assertEqual(results, [])
 
-    @mock.patch("app.dal.connection")
+    @mock.patch.object(app.dal, "connection")
     def test_orders_by_customer(self, mock_conn):
         mock_conn.execute.return_value.fetchall.return_value = self.cookie_orders
         results = app.get_orders_by_customer("cookiemon")

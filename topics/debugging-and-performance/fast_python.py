@@ -20,17 +20,23 @@ class Matrix(list):
 
 
 def matrix_product(X, Y):
-    """Computes the matrix product of X and Y.
+    """Multiply two matrices with rectangular rows.
 
     >>> X = Matrix([[1], [2], [3]])
-    >>> Y = Matrix([[4, 5, 6])
+    >>> Y = Matrix([[4, 5, 6]])
+    >>> matrix_product(X, Y)
     [[4, 5, 6], [8, 10, 12], [12, 15, 18]]
-    >> matrix_product(Y, X)
+    >>> matrix_product(Y, X)
     [[32]]
+    >>> matrix_product(Y, Y)
+    Traceback (most recent call last):
+    ...
+    ValueError: incompatible matrix dimensions
     """
     n_xrows, n_xcols = X.shape
     n_yrows, n_ycols = Y.shape
-    # TODO: check the shapes
+    if n_xcols != n_yrows:
+        raise ValueError("incompatible matrix dimensions")
     Z = Matrix.zeros((n_xrows, n_ycols))
     for i in range(n_xrows):
         for j in range(n_xcols):
@@ -41,7 +47,7 @@ def matrix_product(X, Y):
 
 def bench(shape=(64, 64), n_iter=16, version=2):
     X = Matrix.random(shape)
-    Y = Matrix.random(shape)
+    Y = Matrix.random((shape[1], shape[0]))
     for _iter in range(n_iter):
         matrix_product(X, Y)
 

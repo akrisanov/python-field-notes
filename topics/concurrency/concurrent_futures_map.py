@@ -1,13 +1,11 @@
 from concurrent.futures import ThreadPoolExecutor
 
-executor = ThreadPoolExecutor()
-
-
 def count(_):
     return 1
 
 
-# like built-in map, but concurrent
-counter = sum(executor.map(do_something, range(2)))
-
-print(f"Counter: {counter}")
+if __name__ == "__main__":
+    # Work can run concurrently, but map still yields results in input order.
+    with ThreadPoolExecutor() as executor:
+        counter = sum(executor.map(count, range(2)))
+    print(f"Counter: {counter}")

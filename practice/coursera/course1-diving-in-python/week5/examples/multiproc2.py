@@ -10,6 +10,7 @@ class HelloProcess(Process):
         print("Hello,", self.name)
 
 
-p = HelloProcess("Andrey")
-p.start()
-p.join()
+if __name__ == "__main__":
+    p = HelloProcess("Andrey")
+    p.start()
+    p.join()

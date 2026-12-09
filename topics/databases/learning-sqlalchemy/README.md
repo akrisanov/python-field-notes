@@ -1,5 +1,14 @@
 # Essential SQLAlchemy
 
+The Core notes below distinguish current result APIs from the original book's
+SQLAlchemy 1.4 examples. From this directory, the read-only Chinook reflection
+demo and the in-memory customer query tests run with the current lock:
+
+```sh
+uv run --locked --group databases python reflection.py
+uv run --locked --group databases pytest testing/test_app.py testing/test_mock_app.py
+```
+
 ## Resources
 
 - [Docs](https://docs.sqlalchemy.org/en/14/)
@@ -9,13 +18,13 @@
 
 ## Core
 
-- Use the `first` method for getting a single record over both the `fetchone` and `scalar` methods,
-  because it is clearer to our fellow coders.
-- Use the iterable version of the `ResultProxy` over the `fetchall` and `fetchone` methods.
-  It is more memory efficient and we tend to operate on the data one record at a time.
-- Avoid the `fetchone` method, as it leaves connections open if you are not careful.
-- Use the `scalar` method sparingly, as it raises errors if a query ever returns more than one row
-  with one column, which often gets missed during testing.
+- Use `Result.first()` for the first row. Add `.limit(1)` to the query when
+  the database should return at most one row.
+- Iterate the result to process rows as you go, or use `all()` to collect
+  them. Buffering depends on the database driver. Keep the connection in a
+  context manager so its lifetime is explicit.
+- `scalar()` returns the first column of the first row. Use `scalar_one()`
+  when the query must return exactly one row. [SQLAlchemy result API](https://docs.sqlalchemy.org/en/21/core/connections.html#sqlalchemy.engine.Result)
 
 ## ORM
 

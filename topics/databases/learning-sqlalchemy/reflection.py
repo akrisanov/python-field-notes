@@ -1,29 +1,29 @@
-# https://docs.sqlalchemy.org/en/14/core/reflection.html
+# https://docs.sqlalchemy.org/en/20/core/reflection.html
 
-from sqlalchemy import ForeignKeyConstraint, MetaData, Table, create_engine, select
+from sqlalchemy import MetaData, Table, create_engine, select
 
-engine = create_engine("sqlite:///Chinook.sqlite")
 
-metadata = MetaData()
+def main():
+    engine = create_engine("sqlite:///file:Chinook.sqlite?mode=ro&uri=true")
+    try:
+        with engine.connect() as connection:
+            metadata = MetaData()
+            Table("Artist", metadata, autoload_with=connection)
+            album = Table("Album", metadata, autoload_with=connection)
+            print(album.columns.keys())
+            print(album.foreign_keys)
 
-artist = Table("Artist", metadata, autoload=True, autoload_with=engine)
-album = Table("Album", metadata, autoload=True, autoload_with=engine)
+            # A foreign key can also be declared with ForeignKeyConstraint:
+            # album.append_constraint(ForeignKeyConstraint(["ArtistId"], ["Artist.ArtistId"]))
+            # Reflect the rest of the database to query another table.
+            metadata.reflect(bind=connection)
+            playlist = metadata.tables["Playlist"]
+            query = select(playlist).order_by(playlist.c.PlaylistId).limit(10)
+            for row in connection.execute(query):
+                print(row)
+    finally:
+        engine.dispose()
 
-album
-album.columns.keys()
-album.foreign_keys
 
-# how to manually add a relationship:
-# album.append_constraint(ForeignKeyConstraint(["ArtistId"], ["artist.ArtistId"]))
-
-# Reflecting the whole database --------------------------------------------------------------------
-
-metadata.reflect(bind=engine)
-metadata.tables.keys()
-
-# Query Building with Reflected Objects ------------------------------------------------------------
-
-playlist = metadata.tables["Playlist"]
-
-query = select([playlist]).limit(10)
-result = engine.execute(query).fetchall()
+if __name__ == "__main__":
+    main()

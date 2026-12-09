@@ -6,6 +6,10 @@ async def f():
     print("Done!")
 
 
-loop = asyncio.get_event_loop()
-coro = f()
-loop.run_until_complete(coro)
+if __name__ == "__main__":
+    # Show the low-level equivalent of asyncio.run(f()) for this coroutine.
+    loop = asyncio.new_event_loop()
+    try:
+        loop.run_until_complete(f())
+    finally:
+        loop.close()

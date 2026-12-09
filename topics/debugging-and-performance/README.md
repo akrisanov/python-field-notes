@@ -6,4 +6,6 @@
 - [ASTs](ast.ipynb) and [bytecode](15_bytecode.ipynb) inspect how Python represents and executes source.
 
 Run the notebooks from this directory. Recorded timings and disassembly reflect
-the interpreter and machine that produced them.
+the interpreter and machine that produced them. Use
+`uv run --locked python -m doctest fast_python.py` to check the matrix examples
+before comparing timings.

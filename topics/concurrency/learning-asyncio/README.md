@@ -12,8 +12,17 @@ Examples involving PostgreSQL, ZeroMQ peers, or the Splash scraper need the
 services named in the scripts. Use a disposable PostgreSQL instance for examples
 that create or drop databases.
 
-The original implicit event-loop examples, Redis iterator and generator
-(`aioredis.create_redis`), Janus demo (`Queue(loop=...)`), and Sanic cache
+The [explicit event-loop example](asyncio/03-09-event-loop.py) shows how to
+create and close a loop on Python 3.14. The [task ordering example](asyncio/asyncio-tasks.py)
+uses a task group to own the tasks and compares input order with completion
+order. Run the [Janus demo](janus-queue/janus-demo.py) with the `async` group to
+see a thread hand values to an async consumer. Janus finds the running loop
+without a `loop=` argument. Await `aclose()` when done. From this directory,
+run `uv run --locked --group async pytest janus-queue/test_janus_demo.py` to
+check what happens if the producer fails before sending its stop signal.
+
+Other implicit event-loop examples, the Redis iterator and generator
+(`aioredis.create_redis`), and the Sanic cache
 invalidation server (`Sanic()` without a name) are historical. The corresponding
 APIs are unavailable with Python 3.14 or the locked libraries. These examples
 remain in the book sequence. Their original dependency stacks are unsupported.
@@ -79,10 +88,12 @@ CPU resources with all the other different programs (processes) running at the s
 
 ---
 
-The Python interpreter uses a global lock, called the global interpreter lock (GIL), to protect
-the internal state of the interpreter itself.
-
-A side effect of the lock is that it ends up pinning all threads in your program to a single CPU.
+In a standard CPython build, the global interpreter lock (GIL) allows only one
+thread at a time to execute Python bytecode. The OS can schedule threads on
+different CPUs. Threads can overlap blocking I/O, and some native extensions
+release the GIL during computation. Optional free-threaded builds can execute
+Python code on multiple threads in parallel.
+[Python threading documentation](https://docs.python.org/3.14/library/threading.html#gil-and-performance-considerations)
 
 ---
 
